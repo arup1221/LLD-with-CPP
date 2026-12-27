@@ -10,7 +10,7 @@
 
 </div>
 
-> 🚧 **Work in progress.** The OOP fundamentals module is complete — SOLID principles are up next.
+> 🚧 **Work in progress.** The OOP fundamentals module is complete, and SOLID principles are in progress — SRP and OCP are done, LSP is up next.
 > New topics are added regularly, and it will grow into a **complete LLD course in C++**. Star/watch the repo to follow along!
 
 ---
@@ -34,7 +34,7 @@ The goal is to cover the full LLD path:
 | # | Module | Topics | Status |
 |---|--------|--------|:------:|
 | 1 | [OOPS](OOPS/) | Abstraction, Encapsulation, Inheritance, Polymorphism (static & dynamic) | ✅ Done |
-| 2 | SOLID Principles | SRP, OCP, LSP, ISP, DIP | ⏳ Planned |
+| 2 | [SOLID Principles](SOLID%20Principles/) | ✅ [SRP](SOLID%20Principles/SRP/), ✅ [OCP](SOLID%20Principles/OCP/), ⏳ LSP, ⏳ ISP, ⏳ DIP | 🚧 In progress |
 | 3 | Creational Patterns | Singleton, Factory, Abstract Factory, Builder, Prototype | ⏳ Planned |
 | 4 | Structural Patterns | Adapter, Decorator, Facade, Proxy, Composite | ⏳ Planned |
 | 5 | Behavioral Patterns | Strategy, Observer, Command, State, Template Method | ⏳ Planned |
@@ -56,6 +56,13 @@ LLD with CPP/
 │   ├── DynamicPolymorphism.cpp           # Runtime: virtual overrides called through a Car* pointer
 │   ├── StaticAndDynamicPolymorphism.cpp  # Overloading + overriding combined in one hierarchy
 │   └── notes.txt                         # Abstraction vs Encapsulation comparison notes
+├── SOLID Principles/
+│   ├── SRP/
+│   │   ├── SRP_violated.cpp              # ShoppingCart calculates, prints and saves all by itself
+│   │   └── SRP_followed.cpp              # Printing & saving split into ShoppingCartPrinter / ShoppingCartStorage
+│   └── OCP/
+│       ├── OCP_violated.cpp              # ShoppingCartStorage must be modified for every new storage type
+│       └── OCP_followed.cpp              # New storage types extend the abstract Persistence class
 ├── .github/
 │   └── CODEOWNERS
 ├── CLAUDE.md
@@ -63,7 +70,7 @@ LLD with CPP/
 └── README.md
 ```
 
-> The structure grows as new modules are added (e.g. `SOLID/`, `DesignPatterns/`, `CaseStudies/`).
+> The structure grows as new modules are added (e.g. `DesignPatterns/`, `CaseStudies/`).
 
 ---
 
@@ -75,8 +82,14 @@ LLD with CPP/
    g++ -std=c++17 OOPS/Inheritance.cpp -o OOPS/Inheritance.exe
    ./OOPS/Inheritance.exe
    ```
-3. Experiment locally on your own machine to understand how it works.
-4. Move to the next topic in the roadmap.
+   The `SOLID Principles` folder name contains a space, so put quotes around its paths:
+   ```sh
+   g++ -std=c++17 "SOLID Principles/SRP/SRP_followed.cpp" -o "SOLID Principles/SRP/SRP_followed.exe"
+   "./SOLID Principles/SRP/SRP_followed.exe"
+   ```
+3. For SOLID topics, read the `_violated` file first, then the `_followed` file, to see what problem the principle solves.
+4. Experiment locally on your own machine to understand how it works.
+5. Move to the next topic in the roadmap.
 
 ---
 
